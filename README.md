@@ -66,3 +66,11 @@ All raw logs (`340,249` rows across `orders.csv`) were audited and cleaned via r
 * `analyze_all.py` — End-to-end computation of all 12 business metrics (`Q1–Q12`).
 * `generate_charts.py` — Breakeven & experiment profitability deep-dive + generation of `charts/*.png`.
 * `charts/` — Visual figures embedded in this report.
+---
+
+## How to Reproduce This Analysis
+1. Place the raw dataset files (`orders.csv`, `refunds.csv`, `stores.csv`, `riders.csv`, `customers.csv`, `experiment_assignment.csv`, `cost_rider_by_hour.csv`, `cost_sheet.json`) in the project root directory.
+2. Run `python clean_data.py` to convert UTC timestamps to IST, normalize city names, deduplicate records, and export `cleaned_delivered_orders.csv` and `cleaned_refunds.csv`.
+3. Run `python inspect_metrics.py` to validate post-launch date windows, store-nights, and experiment cohorts.
+4. Run `python analyze_all.py` to compute all 12 business metrics (`Q1–Q12`).
+5. Run `python generate_charts.py` to run breakeven/experiment deep-dives and regenerate all charts in `charts/`.
